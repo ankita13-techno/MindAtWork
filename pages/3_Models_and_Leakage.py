@@ -1,11 +1,15 @@
 """Page 3: Machine learning model comparison, tuning, ROC curves, and leakage demo."""
 
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.ui_helpers import FIGURES_DIR, OUTPUTS_DIR, PRIMARY_COLOR, SECONDARY_COLOR, load_json, setup_page
+from src.ui_helpers import OUTPUTS_DIR, PRIMARY_COLOR, SECONDARY_COLOR, load_json, setup_page, show_figure
+
+PAGE_FIGURES_DIR = Path(__file__).resolve().parent.parent / "outputs" / "figures"
 
 setup_page("ML Models & Leakage", "🤖")
 
@@ -66,7 +70,7 @@ st.dataframe(leak_comp, hide_index=True, width="stretch")
 
 cm_col, roc_col = st.columns(2)
 with cm_col:
-    st.image(str(FIGURES_DIR / "12_confusion_matrix.png"), caption="Main model vs leakage demo confusion matrices")
+    show_figure(PAGE_FIGURES_DIR / "12_confusion_matrix.png", caption="Main model vs leakage demo confusion matrices")
 with roc_col:
     fig_roc = go.Figure()
     fig_roc.add_trace(go.Scatter(
@@ -92,7 +96,7 @@ with roc_col:
     st.plotly_chart(fig_roc, width="stretch")
 
 st.subheader("Permutation Feature Importance (Held-Out Test Set)")
-st.image(str(FIGURES_DIR / "14_permutation_importance.png"))
+show_figure(PAGE_FIGURES_DIR / "14_permutation_importance.png")
 
 with st.expander("GridSearchCV Tuning Details (Top 2 Models, Training Data Only)"):
     st.json(model_results["top2_tuned"])

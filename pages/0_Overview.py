@@ -1,15 +1,19 @@
 """Home / Overview page for MindAtWork."""
 
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
 from src.ui_helpers import (
-    FIGURES_DIR,
     OUTPUTS_DIR,
     load_clean_df,
     load_json,
     setup_page,
+    show_figure,
 )
+
+PAGE_FIGURES_DIR = Path(__file__).resolve().parent.parent / "outputs" / "figures"
 
 setup_page("Overview", "🧠")
 
@@ -139,11 +143,11 @@ with col_r:
 st.subheader("Key Highlights")
 f1, f2, f3 = st.columns(3)
 with f1:
-    st.image(str(FIGURES_DIR / "01_target_balance.png"), caption="2014 Target Balance (near 50/50 split)")
+    show_figure(PAGE_FIGURES_DIR / "01_target_balance.png", caption="2014 Target Balance (near 50/50 split)")
 with f2:
-    st.image(str(FIGURES_DIR / "04_family_history_treatment.png"), caption="Strongest non-leakage association")
+    show_figure(PAGE_FIGURES_DIR / "04_family_history_treatment.png", caption="Strongest non-leakage association")
 with f3:
-    st.image(str(FIGURES_DIR / "18_multiyear_trends.png"), caption="2014–2020 treatment & wave sizes")
+    show_figure(PAGE_FIGURES_DIR / "18_multiyear_trends.png", caption="2014–2020 treatment & wave sizes")
 
 with st.expander("Preview primary cleaned dataset (`data/clean.csv`, first 20 rows)"):
     st.dataframe(clean_df.head(20), width="stretch")

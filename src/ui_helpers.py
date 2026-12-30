@@ -1,5 +1,6 @@
 """Shared Streamlit UI helpers, constants, and cached loaders for MindAtWork."""
 
+import base64
 import json
 from pathlib import Path
 
@@ -107,6 +108,26 @@ def setup_page(title: str, icon: str = "🧠") -> None:
 @st.cache_data
 def load_csv(path_str: str) -> pd.DataFrame:
     return pd.read_csv(path_str)
+
+
+@st.cache_data
+def load_image_data_uri(path_str: str) -> str:
+    """Read a PNG file and return a base64 data URI for reliable Streamlit Cloud rendering."""
+    data = Path(path_str).read_bytes()
+    b64 = base64.b64encode(data).decode("ascii")
+    return f"data:image/png;base64,{b64}"
+
+
+def show_figure(path: Path, caption: str | None = None) -> None:
+    """Display a repo-relative PNG via st.image using an inline data URI.
+
+    Avoids broken /media/ icons on Streamlit Cloud and surfaces a clear error
+    instead of a silent broken icon if a file is ever missing.
+    """
+    if not path.is_file():
+        st.error(f"Figure file not found: `{path.name}`")
+        return
+    st.image(load_image_data_uri(str(path)), caption=caption, width="stretch")
 
 
 @st.cache_data

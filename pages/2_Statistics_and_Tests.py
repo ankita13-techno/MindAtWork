@@ -1,10 +1,14 @@
 """Page 2: Statistical hypothesis testing and effect sizes."""
 
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from src.ui_helpers import FIGURES_DIR, OUTPUTS_DIR, PRIMARY_COLOR, load_json, setup_page
+from src.ui_helpers import OUTPUTS_DIR, PRIMARY_COLOR, load_json, setup_page, show_figure
+
+PAGE_FIGURES_DIR = Path(__file__).resolve().parent.parent / "outputs" / "figures"
 
 setup_page("Statistics & Tests", "📐")
 
@@ -58,10 +62,10 @@ st.dataframe(
 c_left, c_right = st.columns(2)
 with c_left:
     st.subheader("Cramér's V Association Heatmap")
-    st.image(str(FIGURES_DIR / "09_cramers_v_heatmap.png"))
+    show_figure(PAGE_FIGURES_DIR / "09_cramers_v_heatmap.png")
 with c_right:
     st.subheader("Why `work_interfere` Causes Leakage")
-    st.image(str(FIGURES_DIR / "10_work_interfere_treatment.png"))
+    show_figure(PAGE_FIGURES_DIR / "10_work_interfere_treatment.png")
     st.caption(
         "`work_interfere` asks about interference *from a mental health condition*. "
         "Missing answers ('Unknown / N/A') strongly reveal who does not report a condition, "

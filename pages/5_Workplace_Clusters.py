@@ -1,10 +1,14 @@
 """Page 5: Workplace support clustering with K-Means and PCA."""
 
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from src.ui_helpers import FIGURES_DIR, OUTPUTS_DIR, load_json, setup_page
+from src.ui_helpers import OUTPUTS_DIR, load_json, setup_page, show_figure
+
+PAGE_FIGURES_DIR = Path(__file__).resolve().parent.parent / "outputs" / "figures"
 
 setup_page("Workplace Clusters", "🧩")
 
@@ -76,4 +80,4 @@ for c in cluster_summary["clusters"]:
         st.caption("Top distinguishing answers: " + " | ".join(c["top_traits"]))
 
 with st.expander("View Elbow & Silhouette Selection Plot"):
-    st.image(str(FIGURES_DIR / "15_kmeans_elbow_silhouette.png"))
+    show_figure(PAGE_FIGURES_DIR / "15_kmeans_elbow_silhouette.png")
