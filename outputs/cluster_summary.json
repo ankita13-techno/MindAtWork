@@ -1,0 +1,244 @@
+{
+  "support_cols": [
+    "benefits",
+    "care_options",
+    "wellness_program",
+    "seek_help",
+    "anonymity",
+    "leave",
+    "coworkers",
+    "supervisor"
+  ],
+  "k_values": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "inertias": [
+    5223.4,
+    4617.08,
+    4350.47,
+    4137.71,
+    3955.02,
+    3803.87,
+    3681.25
+  ],
+  "silhouettes": [
+    0.1401,
+    0.1455,
+    0.1316,
+    0.138,
+    0.1286,
+    0.1278,
+    0.1263
+  ],
+  "chosen_k": 3,
+  "best_silhouette": 0.1455,
+  "separation_note": "Separation is WEAK (silhouette = 0.146 < 0.25). Survey answers blend together across workplaces rather than forming sharp, completely isolated groups. Treat clusters as broad tendencies, not strict labels.",
+  "pca_variance_explained_pct": [
+    18.06,
+    14.82
+  ],
+  "pca_total_variance_pct": 32.87,
+  "treatment_chi2": 52.991,
+  "treatment_p_value": 3.1126805498372376e-12,
+  "treatment_dof": 2,
+  "clusters": [
+    {
+      "cluster_id": 2,
+      "label": "Cluster 2: Strong Visible Support",
+      "count": 311,
+      "share_pct": 24.9,
+      "treatment_rate_pct": 66.6,
+      "support_score": 0.711,
+      "summary": "Respondents commonly report clear benefits, care options, and seek-help resources.",
+      "top_traits": [
+        "benefits = 'Yes' (92%)",
+        "seek_help = 'Yes' (67%)",
+        "care_options = 'Yes' (81%)"
+      ],
+      "feature_modes": {
+        "benefits": {
+          "top_answer": "Yes",
+          "cluster_pct": 91.6,
+          "overall_pct": 37.9,
+          "lift_pct_pts": 53.7
+        },
+        "care_options": {
+          "top_answer": "Yes",
+          "cluster_pct": 81.4,
+          "overall_pct": 35.0,
+          "lift_pct_pts": 46.3
+        },
+        "wellness_program": {
+          "top_answer": "Yes",
+          "cluster_pct": 58.8,
+          "overall_pct": 18.1,
+          "lift_pct_pts": 40.7
+        },
+        "seek_help": {
+          "top_answer": "Yes",
+          "cluster_pct": 66.6,
+          "overall_pct": 19.7,
+          "lift_pct_pts": 46.8
+        },
+        "anonymity": {
+          "top_answer": "Yes",
+          "cluster_pct": 74.0,
+          "overall_pct": 29.8,
+          "lift_pct_pts": 44.1
+        },
+        "leave": {
+          "top_answer": "Don't know",
+          "cluster_pct": 34.4,
+          "overall_pct": 44.9,
+          "lift_pct_pts": -10.5
+        },
+        "coworkers": {
+          "top_answer": "Some of them",
+          "cluster_pct": 61.7,
+          "overall_pct": 61.6,
+          "lift_pct_pts": 0.1
+        },
+        "supervisor": {
+          "top_answer": "Yes",
+          "cluster_pct": 54.0,
+          "overall_pct": 41.1,
+          "lift_pct_pts": 13.0
+        }
+      }
+    },
+    {
+      "cluster_id": 1,
+      "label": "Cluster 1: Limited Formal Support",
+      "count": 555,
+      "share_pct": 44.5,
+      "treatment_rate_pct": 49.5,
+      "support_score": 0.176,
+      "summary": "Formal programs (benefits, wellness, seek-help) are predominantly reported as 'No'.",
+      "top_traits": [
+        "seek_help = 'No' (97%)",
+        "benefits = 'No' (61%)",
+        "wellness_program = 'No' (97%)"
+      ],
+      "feature_modes": {
+        "benefits": {
+          "top_answer": "No",
+          "cluster_pct": 60.5,
+          "overall_pct": 29.4,
+          "lift_pct_pts": 31.1
+        },
+        "care_options": {
+          "top_answer": "No",
+          "cluster_pct": 60.9,
+          "overall_pct": 39.9,
+          "lift_pct_pts": 21.0
+        },
+        "wellness_program": {
+          "top_answer": "No",
+          "cluster_pct": 96.9,
+          "overall_pct": 66.9,
+          "lift_pct_pts": 30.1
+        },
+        "seek_help": {
+          "top_answer": "No",
+          "cluster_pct": 96.8,
+          "overall_pct": 51.2,
+          "lift_pct_pts": 45.6
+        },
+        "anonymity": {
+          "top_answer": "Don't know",
+          "cluster_pct": 68.5,
+          "overall_pct": 65.2,
+          "lift_pct_pts": 3.3
+        },
+        "leave": {
+          "top_answer": "Don't know",
+          "cluster_pct": 34.1,
+          "overall_pct": 44.9,
+          "lift_pct_pts": -10.9
+        },
+        "coworkers": {
+          "top_answer": "Some of them",
+          "cluster_pct": 58.4,
+          "overall_pct": 61.6,
+          "lift_pct_pts": -3.2
+        },
+        "supervisor": {
+          "top_answer": "Yes",
+          "cluster_pct": 37.3,
+          "overall_pct": 41.1,
+          "lift_pct_pts": -3.8
+        }
+      }
+    },
+    {
+      "cluster_id": 0,
+      "label": "Cluster 0: Unsure / Low Awareness",
+      "count": 381,
+      "share_pct": 30.6,
+      "treatment_rate_pct": 38.8,
+      "support_score": 0.155,
+      "summary": "Most respondents report 'Don't know' or 'Not sure' about benefits, help resources, and care options.",
+      "top_traits": [
+        "seek_help = 'Don't know' (81%)",
+        "benefits = 'Don't know' (70%)",
+        "care_options = 'Not sure' (56%)"
+      ],
+      "feature_modes": {
+        "benefits": {
+          "top_answer": "Don't know",
+          "cluster_pct": 69.6,
+          "overall_pct": 32.6,
+          "lift_pct_pts": 36.9
+        },
+        "care_options": {
+          "top_answer": "Not sure",
+          "cluster_pct": 56.2,
+          "overall_pct": 25.0,
+          "lift_pct_pts": 31.1
+        },
+        "wellness_program": {
+          "top_answer": "No",
+          "cluster_pct": 52.8,
+          "overall_pct": 66.9,
+          "lift_pct_pts": -14.1
+        },
+        "seek_help": {
+          "top_answer": "Don't know",
+          "cluster_pct": 81.4,
+          "overall_pct": 29.1,
+          "lift_pct_pts": 52.3
+        },
+        "anonymity": {
+          "top_answer": "Don't know",
+          "cluster_pct": 93.7,
+          "overall_pct": 65.2,
+          "lift_pct_pts": 28.5
+        },
+        "leave": {
+          "top_answer": "Don't know",
+          "cluster_pct": 69.3,
+          "overall_pct": 44.9,
+          "lift_pct_pts": 24.4
+        },
+        "coworkers": {
+          "top_answer": "Some of them",
+          "cluster_pct": 66.1,
+          "overall_pct": 61.6,
+          "lift_pct_pts": 4.6
+        },
+        "supervisor": {
+          "top_answer": "Yes",
+          "cluster_pct": 36.0,
+          "overall_pct": 41.1,
+          "lift_pct_pts": -5.1
+        }
+      }
+    }
+  ]
+}

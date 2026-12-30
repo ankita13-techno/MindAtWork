@@ -1,0 +1,91 @@
+{
+  "raw_rows": 1259,
+  "raw_cols": 27,
+  "raw_missing_total": 1892,
+  "raw_missing_by_col": {
+    "state": 515,
+    "self_employed": 18,
+    "work_interfere": 264,
+    "comments": 1095
+  },
+  "raw_duplicates": 0,
+  "raw_unique_genders": 49,
+  "raw_unique_countries": 48,
+  "dropped_initial_cols": [
+    "Timestamp",
+    "comments"
+  ],
+  "rows_removed_bad_age": 8,
+  "bad_ages_removed": [
+    -1,
+    -1726,
+    -29,
+    11,
+    329,
+    5,
+    8,
+    99999999999
+  ],
+  "age_min_clean": 18,
+  "age_max_clean": 72,
+  "gender_counts_clean": {
+    "Male": 986,
+    "Female": 251,
+    "Other": 14
+  },
+  "self_employed_missing_filled": 18,
+  "self_employed_fill_value": "No",
+  "work_interfere_missing_filled": 262,
+  "work_interfere_fill_value": "Unknown / N/A",
+  "state_missing_before_drop": 513,
+  "dropped_state_col": true,
+  "rare_countries_grouped_count": 37,
+  "min_country_count_threshold": 10,
+  "country_counts_clean": {
+    "United States": 746,
+    "United Kingdom": 184,
+    "Other": 106,
+    "Canada": 72,
+    "Germany": 45,
+    "Netherlands": 27,
+    "Ireland": 27,
+    "Australia": 21,
+    "France": 13,
+    "India": 10
+  },
+  "duplicates_removed_after_drop": 4,
+  "clean_rows": 1247,
+  "clean_cols": 24,
+  "clean_missing_total": 0,
+  "clean_columns": [
+    "Age",
+    "Gender",
+    "Country",
+    "self_employed",
+    "family_history",
+    "treatment",
+    "work_interfere",
+    "no_employees",
+    "remote_work",
+    "tech_company",
+    "benefits",
+    "care_options",
+    "wellness_program",
+    "seek_help",
+    "anonymity",
+    "leave",
+    "mental_health_consequence",
+    "phys_health_consequence",
+    "coworkers",
+    "supervisor",
+    "mental_health_interview",
+    "phys_health_interview",
+    "mental_vs_physical",
+    "obs_consequence"
+  ],
+  "treatment_counts": {
+    "Yes": 630,
+    "No": 617
+  },
+  "treatment_rate_pct": 50.52
+}

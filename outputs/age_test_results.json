@@ -1,0 +1,22 @@
+{
+  "n_yes": 630,
+  "n_no": 617,
+  "mean_yes": 32.6,
+  "mean_no": 31.55,
+  "median_yes": 32.0,
+  "median_no": 31.0,
+  "std_yes": 7.57,
+  "std_no": 6.97,
+  "shapiro_p_yes": 2.826161401851985e-11,
+  "shapiro_p_no": 1.8747595960646566e-13,
+  "mann_whitney_u": 209522.5,
+  "mann_whitney_p": 0.016935417576656966,
+  "rank_biserial_r": -0.078,
+  "welch_t": 2.565,
+  "welch_p": 0.010428734176191019,
+  "significant_0_05": true,
+  "h0": "The distribution of Age is the same for respondents who sought treatment and those who did not.",
+  "h1": "The distribution of Age differs between respondents who sought treatment and those who did not.",
+  "primary_test": "Mann-Whitney U (chosen because Age is right-skewed / non-normal by Shapiro-Wilk).",
+  "interpretation": "Age is significantly associated with treatment (Mann-Whitney p=0.0169; median Yes=32 vs No=31)."
+}
